@@ -90,18 +90,18 @@ const EDITABLE_CONFIG = {
       name: 'Mehndi',
       date: '2027-01-27', day: '',      // day '' = worked out from the date
       time: '7:00 PM onwards',
-      venue: 'Dewan-e-Khas Farmhouse',
-      address: 'Main Boulevard, DHA Phase 9 Town, DHA, Lahore',
-      map: "https://www.google.com/maps/place/31%C2%B026'49.5%22N+74%C2%B027'00.8%22E/@31.4470711,74.4476509,17z/data=!3m1!4b1!4m4!3m3!8m2!3d31.4470711!4d74.4502258?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+      venue: 'Malik House',
+      address: 'Lake City Meadows, Lahore',
+      map: "https://maps.google.com/?q=31.444447,74.398834",
       note: ''           // optional dress code / instructions ('' to hide)
     },
     {
       name: 'Barat',
       date: '2027-01-29', day: '',
       time: '7:00 PM onwards',
-      venue: 'Dewan-e-Khas Farmhouse',
-      address: 'Main Boulevard, DHA Phase 9 Town, DHA, Lahore',
-      map: "https://www.google.com/maps/place/31%C2%B026'49.5%22N+74%C2%B027'00.8%22E/@31.4470711,74.4476509,17z/data=!3m1!4b1!4m4!3m3!8m2!3d31.4470711!4d74.4502258?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+      venue: 'La Casa Farm',
+      address: 'Lake City Meadows, Lahore',
+      map: "https://maps.google.com/?q=La+Casa+Farm,+Lake+City+Meadows,+Lahore",
       note: '',          // optional dress code / instructions ('' to hide)
       mapNote: 'Note: Follow the Phase 6 Route'                              // small line under the map button ('' to hide)
     },
@@ -464,7 +464,7 @@ body.s-reveal .replay{opacity:1;pointer-events:auto}
     { name: M.DADA_NAME, photo: M.DADA_PHOTO || $('#dadaEmbedded').getAttribute('src') },
     { name: M.NANA_NAME, photo: M.NANA_PHOTO || $('#nanaEmbedded').getAttribute('src') }
   ];
-  cards.push(`<article class="card memory bg" aria-label="In loving memory">${border}
+  const memoryCard = (`<article class="card memory bg" aria-label="In loving memory">${border}
     <div class="inner"><div class="c">
       ${M.title ? `<h2 class="mem-title">${esc(M.title)}</h2>` : ''}
       ${M.subtitle ? `<p class="mem-sub">${esc(M.subtitle)}</p>` : ''}
@@ -497,6 +497,8 @@ body.s-reveal .replay{opacity:1;pointer-events:auto}
         ${C.rsvpTitle ? `<div class="rsvp"><p class="rsvp-t">${esc(C.rsvpTitle)}</p>${C.rsvp.map(r => `<p class="rsvp-p"><span>${esc(r.name)}</span> <a href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a></p>`).join('')}</div>` : ''}
       </div></div></article>`);
   });
+
+  cards.push(memoryCard);   // memorial card sits at the end
 
   const letter = $('#letter');
   letter.innerHTML = `<div class="lmini">${cards[0].replace(/ id="[^"]*"/g, '')}</div>`;
